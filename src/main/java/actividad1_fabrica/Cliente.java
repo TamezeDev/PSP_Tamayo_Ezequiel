@@ -8,10 +8,10 @@ public class Cliente implements Runnable {
     private final int totalCamisetas;
     private final Random random;
 
-    public Cliente(AlmacenCamisetas camisetas, int totalCamisetas) {
+    public Cliente(AlmacenCamisetas camisetas, int totalCamisetas, String nombre) {
         this.almacenCamisetas = camisetas;
         this.totalCamisetas = totalCamisetas;
-        nombre = Thread.currentThread().getName();
+        this.nombre = nombre;
         random = new Random();
     }
 
@@ -23,7 +23,7 @@ public class Cliente implements Runnable {
                 Thread.sleep(tiempoEspera);
                 almacenCamisetas.retirar(nombre);
             }
-            System.out.println(String.format("$s ha finalizado. $d camisetas retiradas", nombre, totalCamisetas));
+            System.out.println(String.format("%s ha finalizado. %d camisetas retiradas", nombre, totalCamisetas));
         } catch (InterruptedException e) {
             System.out.println("Hilo " + nombre + " fue interrumpido");
             Thread.currentThread().interrupt();

@@ -15,7 +15,7 @@ public class AlmacenCamisetas {
     // Métodos sincronizados para garantizar un único acceso simultaneo
     public synchronized void depositar(String nombreHilo) throws InterruptedException {
         while (camisetas == capacidadMaxima) {
-            System.out.println(String.format("$s esperando: almacén de camisetas lleno (%d/%d)", nombreHilo, camisetas, capacidadMaxima));
+            System.out.println(String.format("%s esperando: almacén de camisetas lleno (%d/%d)", nombreHilo, camisetas, capacidadMaxima));
             wait();
         }
         camisetas++;

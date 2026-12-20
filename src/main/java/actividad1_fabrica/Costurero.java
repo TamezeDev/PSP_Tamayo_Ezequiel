@@ -9,11 +9,11 @@ public class Costurero implements Runnable {
     private final int totalCamisetas;
     private final Random random;
 
-    public Costurero(AlmacenTelas almacenTelas, AlmacenCamisetas almacenCamisetas, int totalCamisetas) {
+    public Costurero(AlmacenTelas almacenTelas, AlmacenCamisetas almacenCamisetas, int totalCamisetas, String nombre) {
         this.almacenTelas = almacenTelas;
         this.almacenCamisetas = almacenCamisetas;
         this.totalCamisetas = totalCamisetas;
-        nombre = Thread.currentThread().getName();
+        this.nombre = nombre;
         random = new Random();
     }
 
@@ -26,7 +26,7 @@ public class Costurero implements Runnable {
                 Thread.sleep(tiempoDescanso);
                 almacenCamisetas.depositar(nombre);
             }
-            System.out.println(String.format("$s ha finalizado. $d camisetas hechas", nombre, totalCamisetas));
+            System.out.println(String.format("%s ha finalizado. %d camisetas hechas", nombre, totalCamisetas));
         } catch (InterruptedException e) {
             System.out.println("Hilo " + nombre + " fue interrumpido");
             Thread.currentThread().interrupt();
