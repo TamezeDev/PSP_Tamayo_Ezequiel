@@ -24,6 +24,7 @@ public class Suministrador implements Runnable {
                 Thread.sleep(tiempoDescanso);
                 almacenTelas.depositar(nombre);
             }
+            System.out.println(String.format("$s ha finalizado. $d rollos de tela depositados", nombre, totalRollos));
         } catch (InterruptedException e) {
             System.out.println("Hilo " + nombre + " fue interrumpido");
             Thread.currentThread().interrupt();

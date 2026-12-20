@@ -26,6 +26,7 @@ public class Costurero implements Runnable {
                 Thread.sleep(tiempoDescanso);
                 almacenCamisetas.depositar(nombre);
             }
+            System.out.println(String.format("$s ha finalizado. $d camisetas hechas", nombre, totalCamisetas));
         } catch (InterruptedException e) {
             System.out.println("Hilo " + nombre + " fue interrumpido");
             Thread.currentThread().interrupt();
