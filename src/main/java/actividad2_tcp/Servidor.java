@@ -11,7 +11,7 @@ public class Servidor {
     private static final int PUERTO = 5000;
     private static final String RUTA_FICHERO = "productos.dat";
 
-    static void main() {
+    public static void main(String[] args) {
         GestorProductos gestorProductos = new GestorProductos(RUTA_FICHERO);
         ExecutorService pool = Executors.newFixedThreadPool(10); // limitado a 10 hilos simultáneos
 
